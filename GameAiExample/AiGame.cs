@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System;
 
 namespace GameAiExample
 {
@@ -50,6 +51,12 @@ namespace GameAiExample
             base.Draw(gameTime);
         }
 
+        private void DrawLine(Vector2 from, Vector2 to, Color color)
+        {
+            Vector2 delta = to - from;
+            spriteBatch.Draw(pixel, from, null, color, MathF.Atan2(delta.Y, delta.X),
+                Vector2.Zero, new Vector2(delta.Length(), 2f), SpriteEffects.None, 0f);
+        }
         private void DrawRect(Rectangle rectangle, Color color) => spriteBatch.Draw(pixel, rectangle, color);
     }
 
